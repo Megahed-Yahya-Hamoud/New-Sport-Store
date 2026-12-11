@@ -20,7 +20,7 @@ export default function Home() {
 
   // to get page number from url and set it in page state and if there is no page number in url set it to 1
   const [page, setPage] = useQueryState("page", parseAsInteger.withDefault(1));
-  const limitInUlr = `?_page=${page}&_per_page=10`;
+  const limitInUlr = `?_page=${page}&_limit=10`;
 
   const [searchValue, setSearchValue] = useState("");
   // to check if user search with search or filter to fetch data with search or filter
@@ -34,15 +34,17 @@ export default function Home() {
     let query = "";
     // got check isValue =false and isValueSearch = false to fetch all data without search and filter
     if (searchValue && isValue == isValueSearch) {
-      query = `&name:contains=${searchValue}`;
+      query = `&name_like=${searchValue}`;
     } else if (filterQuery) {
       query = `&${filterQuery}`;
     }
     fetch(API_CONFIG.mainUrl + endpointForProducts + limitInUlr + query)
-      .then((res) => res.json())
-      .then((data) => {
-        setProducts(data.data || []);
-        setTotalItems(data.items || 0);
+      .then(async (res) => {
+        // json-server 0.17 sends the total count in the X-Total-Count header
+        const total = res.headers.get("X-Total-Count");
+        const data = await res.json();
+        setProducts(Array.isArray(data) ? data : []);
+        setTotalItems(Number(total) || 0);
       })
       .catch((err) => console.error("Error fetching products:", err));
   }, [searchValue, filterQuery, isValue, page]);

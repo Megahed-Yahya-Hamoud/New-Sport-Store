@@ -61,7 +61,7 @@ function formSubmit(e) {
       // edit key for name
       // to make name:contains in key because in backend we use name:contains for search by name and if we send name it will search for exact match
       if (key === "name") {
-        key = "name:contains";
+        key = "name_like";
       }
 // to push key and value to queryArr in format key=value
       queryArr.push(`${key}=${value}`);
