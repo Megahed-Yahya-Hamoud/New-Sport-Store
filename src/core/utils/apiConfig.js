@@ -1,7 +1,8 @@
 
 const API_CONFIG = {
     // mainUrl: "https://new-sport-store-production-2b2e.up.railway.app/",
-    mainUrl: "http://localhost:3002/",
+    mainUrl: "https://sport-api-theta.vercel.app/",
+    // mainUrl: "http://localhost:3002/",
     endpoints: {
         auth: {
             login: "auth/login",
